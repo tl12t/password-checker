@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هل تصمد كلمة مرورك؟</title>
+  <meta name="description" content="Attack your password with a real leaked-password dictionary, right in your browser. It never leaves your device.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#07061a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="ui">
+    <header class="top">
+      <span class="brand" dir="ltr">Data Privacy</span>
+      <button class="lang" id="langBtn" type="button"></button>
+    </header>
+
+    <main class="panel">
+      <h1 class="title" id="title"></h1>
+      <p class="sub" data-i18n="sub"></p>
+
+      <form id="form" class="checker" autocomplete="off" novalidate>
+        <div class="field">
+          <input id="pw" type="password" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128" aria-label="Password">
+          <button type="button" id="eye" class="eye" aria-pressed="false"></button>
+        </div>
+        <button type="submit" id="checkBtn" class="go"></button>
+      </form>
+      <p class="error" id="error" role="alert"></p>
+
+      <section class="results" id="results" aria-live="polite">
+        <p class="verdict" id="verdict"></p>
+        <div class="stats">
+          <div class="stat"><strong id="sDict"></strong><span data-i18n="statDict"></span></div>
+          <div class="stat"><strong id="sBreach"></strong><span data-i18n="statBreach"></span></div>
+          <div class="stat"><strong id="sCrack"></strong><span data-i18n="statCrack"></span></div>
+        </div>
+        <div class="sent" id="sent" hidden>
+          <span class="sent-label" data-i18n="sentLabel"></span>
+          <code dir="ltr"><b id="hashSent"></b><i id="hashKept"></i></code>
+          <span class="sent-hint" data-i18n="sentHint"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span data-i18n="footer"></span>
+      <a href="https://github.com/danielmiessler/SecLists" target="_blank" rel="noopener">SecLists</a>
+      <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">Have I Been Pwned</a>
+      <a href="https://github.com/dropbox/zxcvbn" target="_blank" rel="noopener">zxcvbn</a>
+      <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>
+      <a href="https://gsap.com" target="_blank" rel="noopener">GSAP</a>
+    </footer>
+  </div>
+
+  <div class="ticker" id="ticker" dir="ltr" aria-hidden="true">
+    <span class="ticker-num" id="tickerNum"></span>
+    <span class="ticker-word" id="tickerWord"></span>
+  </div>
+  <div class="big" id="big" aria-hidden="true"></div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/zxcvbn.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
